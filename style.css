@@ -1,0 +1,211 @@
+/* Configuração global e importação da fonte */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f0f0; /* Cor de fundo para visualização */
+    padding: 2rem;
+}
+
+/* Título da Categoria (ex: Hidratante) */
+h1.category-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #3A5A40;
+    text-align: center;
+    margin: 3rem 0 2rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Container principal do slide */
+.product-slide {
+    width: 100%;
+    max-width: 950px; /* Largura do slide */
+    min-height: 550px; /* Altura do slide */
+    background-color: #FBF8F3; /* Cor de fundo creme do slide */
+    border-radius: 20px;
+    padding: 40px;
+    position: relative; /* Essencial para posicionar os círculos e o logo */
+    overflow: hidden; /* Esconde partes dos círculos que saem do slide */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin: 0 auto 2rem auto; /* Centraliza e adiciona espaço entre slides */
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Layout de duas colunas */
+    grid-template-rows: auto 1fr; /* Linha para logo, linha para conteúdo */
+    align-items: center;
+    gap: 20px;
+    grid-template-areas:
+        "logo logo"
+        "text image"; /* Layout Padrão: Texto na Esquerda */
+}
+
+/* Layout Alternado: Imagem na Esquerda */
+.product-slide-reversed {
+    grid-template-areas:
+        "logo logo"
+        "image text"; /* Layout Reverso: Imagem na Esquerda */
+}
+
+/* Logo */
+.logo-container {
+    grid-area: logo;
+    width: 200px; /* Ajuste o tamanho do logo */
+    margin-bottom: 20px;
+    position: relative; /* Para garantir que o logo fique acima dos círculos */
+    z-index: 10;
+}
+
+.logo-container img {
+    width: 100%;
+}
+
+/* Círculos decorativos do fundo - ADICIONADOS DE VOLTA */
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    background-color: #E0D8C9; /* Cor principal dos círculos */
+    z-index: 1; /* Fica atrás do conteúdo */
+}
+
+.circle.circle-small-top-right {
+    width: 150px;
+    height: 150px;
+    top: -50px;
+    right: 120px;
+}
+
+.circle.circle-large-bottom-left {
+    width: 300px;
+    height: 300px;
+    bottom: -80px;
+    left: -80px;
+    opacity: 0.7;
+}
+
+.circle.circle-medium-bottom-right {
+    width: 250px;
+    height: 250px;
+    bottom: -100px;
+    right: 100px;
+    background-color: #C9BBAF; /* Uma cor um pouco diferente para variação */
+    opacity: 0.8;
+}
+
+/* Coluna de Texto */
+.text-content {
+    grid-area: text;
+    padding-left: 20px;
+    z-index: 5;
+}
+
+.text-content h2 {
+    font-size: 2.5rem; /* Tamanho do nome do produto (Sua modificação) */
+    font-weight: 700;
+    color: #3A5A40; /* Verde escuro do texto */
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+/* Botão "Acesse aqui" */
+.cta-button {
+    display: inline-block;
+    background-color: #58644A; /* Verde-oliva do botão */
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 15px 45px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    margin-bottom: 15px;
+}
+
+.cta-button:hover {
+    background-color: #3A5A40; /* Escurece o botão ao passar o mouse */
+}
+
+/* Estilos para os Selos */
+.seal {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+.seal.green {
+    color: #3A5A40;
+}
+.seal.blue {
+    color: #0077b6;
+}
+
+/* Estilos para Notas Especiais */
+.note {
+    font-size: 0.9rem;
+    color: #555;
+    font-style: italic;
+    max-width: 400px;
+}
+
+/* Coluna da Imagem */
+.image-content {
+    grid-area: image;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    z-index: 5;
+}
+
+.image-content img {
+    max-width: 90%; /* Garante que a imagem não estoure */
+    height: auto;
+    border-radius: 10px; /* Sua modificação */
+    border: 3px dashed #5C734F; /* Sua modificação */
+    max-height: 400px; /* Altura máxima da imagem */
+    object-fit: contain; /* Garante que a imagem caiba sem distorcer */
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 768px) {
+    .product-slide,
+    .product-slide-reversed {
+        grid-template-columns: 1fr; /* Coluna única */
+        grid-template-areas:
+            "logo"
+            "text"
+            "image"; /* Ordem: Logo, Texto, Imagem */
+        min-height: auto;
+        padding: 30px;
+    }
+    
+    .product-slide-reversed {
+         grid-template-areas:
+            "logo"
+            "text"
+            "image"; /* Mantém a mesma ordem no mobile */
+    }
+
+    .text-content {
+        padding-left: 0;
+        text-align: center;
+    }
+
+    .text-content h2 {
+        font-size: 2.5rem;
+    }
+    
+    .image-content img {
+        max-height: 300px;
+    }
+
+    /* Esconder círculos no mobile para economizar espaço e evitar sobrecarga */
+    .circle {
+        display: none;
+    }
+}
